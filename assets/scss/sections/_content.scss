@@ -1,0 +1,175 @@
+@use "../abstracts/variables" as v;
+
+// ======================================================
+// Shared section styles
+// ======================================================
+
+.section-padding {
+    padding: 100px 0;
+}
+
+.section-label {
+    display: inline-block;
+    margin-bottom: 17px;
+    color: v.$primary;
+    font-size: .73rem;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+}
+
+.section-heading {
+    max-width: 760px;
+    margin: 0 auto 55px;
+
+    h2 {
+        margin-bottom: 17px;
+        font-size: clamp(2rem, 4vw, 3rem);
+    }
+
+    p {
+        max-width: 650px;
+        margin: 0 auto;
+        font-size: 1rem;
+    }
+}
+
+.section-heading-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
+    margin-bottom: 48px;
+
+    > div {
+        max-width: 680px;
+    }
+
+    h2 {
+        margin-bottom: 0;
+        font-size: clamp(2rem, 4vw, 3rem);
+    }
+
+    .section-side-text {
+        max-width: 410px;
+        margin-bottom: 4px;
+        font-size: .96rem;
+    }
+}
+
+.text-link,
+.card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: v.$primary;
+    font-size: .9rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: gap v.$transition-fast, color v.$transition-fast;
+
+    &:hover {
+        gap: 14px;
+        color: v.$secondary-dark;
+    }
+}
+
+
+// ======================================================
+// Healthcare audience strip
+// ======================================================
+
+.audience-strip {
+    padding: 36px 0;
+    border-bottom: 1px solid v.$border-color;
+    background: v.$white;
+}
+
+.audience-strip-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+}
+
+.audience-heading {
+    flex: 0 0 235px;
+
+    > span {
+        color: v.$primary;
+        font-size: .65rem;
+        font-weight: 800;
+        letter-spacing: 1.2px;
+    }
+
+    h2 {
+        margin: 5px 0 0;
+        font-size: 1.05rem;
+        line-height: 1.4;
+    }
+}
+
+.audience-items {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.audience-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: v.$text-secondary;
+    font-size: .82rem;
+    font-weight: 600;
+    white-space: nowrap;
+
+    i {
+        color: v.$primary;
+        font-size: 1.2rem;
+    }
+}
+
+
+// ======================================================
+// Introduction
+// ======================================================
+
+.intro-section {
+    background: v.$white;
+}
+
+.intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 90px;
+}
+
+.intro-heading h2 {
+    max-width: 580px;
+    margin: 0;
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    line-height: 1.18;
+
+    span {
+        color: v.$primary;
+    }
+}
+
+.intro-content {
+    p {
+        margin-bottom: 18px;
+        font-size: 1.02rem;
+        line-height: 1.85;
+    }
+
+    .text-link {
+        margin-top: 10px;
+    }
+}
+
+
+// ======================================================

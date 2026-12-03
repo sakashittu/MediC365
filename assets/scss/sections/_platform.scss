@@ -1,0 +1,151 @@
+@use "../abstracts/variables" as v;
+
+// Platform modules
+// ======================================================
+
+.platform-section {
+    background: v.$section-bg;
+}
+
+.platform-section > .container > .section-heading {
+    margin-bottom: 75px;
+}
+
+.platform-category {
+    margin-bottom: 65px;
+}
+
+.platform-category-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    margin-bottom: 27px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid v.$border-color;
+
+    > div {
+        max-width: 680px;
+    }
+
+    .category-number {
+        display: block;
+        margin-bottom: 9px;
+        color: v.$primary;
+        font-size: .68rem;
+        font-weight: 800;
+        letter-spacing: 1.2px;
+    }
+
+    h3 {
+        margin-bottom: 9px;
+        font-size: 1.65rem;
+    }
+
+    p {
+        margin: 0;
+        font-size: .9rem;
+    }
+
+    .category-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 60px;
+        width: 60px;
+        height: 60px;
+        border-radius: 17px;
+        background: v.$white;
+        color: v.$primary;
+        font-size: 1.6rem;
+        box-shadow: v.$shadow-sm;
+    }
+}
+
+.platform-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.platform-card {
+    display: flex;
+    min-height: 255px;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 27px;
+    border: 1px solid v.$border-color;
+    border-radius: v.$radius-lg;
+    background: v.$white;
+    transition: transform v.$transition-normal, box-shadow v.$transition-normal;
+
+    &:hover {
+        transform: translateY(-5px);
+        box-shadow: v.$shadow-md;
+    }
+
+    h4 {
+        margin: 19px 0 10px;
+        font-size: 1.12rem;
+    }
+
+    p {
+        margin-bottom: 20px;
+        font-size: .88rem;
+        line-height: 1.7;
+    }
+
+    .card-link {
+        margin-top: auto;
+        font-size: .82rem;
+    }
+}
+
+.platform-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    font-size: 1.35rem;
+}
+
+.icon-blue {
+    background: #e8f3fc;
+    color: #087dba;
+}
+
+.icon-teal {
+    background: #e5f7f2;
+    color: #16a68a;
+}
+
+.icon-purple {
+    background: #f0ebff;
+    color: #7555c7;
+}
+
+.icon-orange {
+    background: #fff2e4;
+    color: #e58b29;
+}
+
+.icon-pink {
+    background: #fcebf2;
+    color: #cc5b88;
+}
+
+.icon-green {
+    background: #e9f6e9;
+    color: #459c59;
+}
+
+.platform-footer-link {
+    display: flex;
+    justify-content: center;
+    margin-top: 5px;
+}
+
+
+// ======================================================

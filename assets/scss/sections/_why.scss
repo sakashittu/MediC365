@@ -1,0 +1,53 @@
+@use "../abstracts/variables" as v;
+
+// Why MediC365
+// ======================================================
+
+.why-section {
+    background: v.$white;
+}
+
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.why-card {
+    padding: 27px 23px;
+    border: 1px solid v.$border-color;
+    border-radius: v.$radius-lg;
+    background: v.$white;
+    transition: transform v.$transition-normal, box-shadow v.$transition-normal;
+
+    &:hover {
+        transform: translateY(-5px);
+        box-shadow: v.$shadow-md;
+    }
+
+    .why-card-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 48px;
+        height: 48px;
+        margin-bottom: 20px;
+        border-radius: 13px;
+        background: v.$primary-light;
+        color: v.$primary;
+        font-size: 1.3rem;
+    }
+
+    h3 {
+        margin-bottom: 10px;
+        font-size: 1.05rem;
+    }
+
+    p {
+        margin: 0;
+        font-size: .85rem;
+    }
+}
+
+
+// ======================================================

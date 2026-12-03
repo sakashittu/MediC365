@@ -1,0 +1,85 @@
+@use "../abstracts/variables" as v;
+
+// Solutions
+// ======================================================
+
+.solutions-section {
+    background: v.$white;
+}
+
+.solutions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+}
+
+.solution-card {
+    overflow: hidden;
+    border: 1px solid v.$border-color;
+    border-radius: v.$radius-lg;
+    background: v.$white;
+    transition: transform v.$transition-normal, box-shadow v.$transition-normal;
+
+    &:hover {
+        transform: translateY(-5px);
+        box-shadow: v.$shadow-md;
+    }
+}
+
+.solution-image {
+    position: relative;
+    height: 255px;
+    overflow: hidden;
+    background: v.$primary-light;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform .5s ease;
+    }
+
+    .solution-card:hover & img {
+        transform: scale(1.04);
+    }
+}
+
+.solution-image-icon {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid rgba(255,255,255,.5);
+    border-radius: 14px;
+    background: rgba(9,44,70,.9);
+    color: v.$white;
+    font-size: 1.3rem;
+}
+
+.solution-card-body {
+    padding: 27px;
+
+    .solution-type {
+        color: v.$primary;
+        font-size: .67rem;
+        font-weight: 800;
+        letter-spacing: 1.2px;
+    }
+
+    h3 {
+        margin: 10px 0;
+        font-size: 1.35rem;
+    }
+
+    p {
+        margin-bottom: 20px;
+        font-size: .9rem;
+    }
+}
+
+
+// ======================================================

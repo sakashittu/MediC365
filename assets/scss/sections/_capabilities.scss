@@ -1,0 +1,96 @@
+@use "../abstracts/variables" as v;
+
+// Capabilities
+// ======================================================
+
+.capabilities-section {
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 5% 90%, rgba(22,166,138,.12), transparent 30%),
+        v.$primary-dark;
+}
+
+.capabilities-grid {
+    display: grid;
+    grid-template-columns: .95fr 1.05fr;
+    gap: 100px;
+    align-items: center;
+}
+
+.capabilities-intro {
+    .section-label {
+        color: #70d7c1;
+    }
+
+    h2 {
+        margin-bottom: 22px;
+        color: v.$white;
+        font-size: clamp(2.1rem, 4vw, 3.25rem);
+
+        span {
+            color: #70d7c1;
+        }
+    }
+
+    p {
+        margin-bottom: 28px;
+        color: rgba(255,255,255,.72);
+        font-size: .98rem;
+    }
+
+    .btn-primary-custom {
+        background: v.$secondary;
+        border-color: v.$secondary;
+
+        &:hover {
+            background: v.$secondary-dark;
+            border-color: v.$secondary-dark;
+        }
+    }
+}
+
+.capability-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.capability-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 24px 0;
+    border-bottom: 1px solid rgba(255,255,255,.13);
+
+    &:first-child {
+        border-top: 1px solid rgba(255,255,255,.13);
+    }
+
+    .capability-item-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 48px;
+        width: 48px;
+        height: 48px;
+        border-radius: 13px;
+        background: rgba(255,255,255,.1);
+        color: #70d7c1;
+        font-size: 1.3rem;
+    }
+
+    h3 {
+        margin-bottom: 6px;
+        color: v.$white;
+        font-size: 1.05rem;
+    }
+
+    p {
+        margin: 0;
+        color: rgba(255,255,255,.68);
+        font-size: .86rem;
+    }
+}
+
+
+// ======================================================
