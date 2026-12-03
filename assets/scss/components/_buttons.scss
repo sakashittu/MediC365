@@ -1,0 +1,67 @@
+
+@use "../abstracts/variables" as v;
+@use "../abstracts/mixins" as m;
+
+// ======================================================
+// MediC365 Buttons
+// ======================================================
+
+.btn-primary-custom {
+    @include m.button-base;
+
+    background: v.$primary;
+    border-color: v.$primary;
+    color: v.$white;
+
+    &:hover,
+    &:focus {
+        background: v.$primary-dark;
+        border-color: v.$primary-dark;
+        color: v.$white;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(v.$primary, 0.2);
+    }
+
+    &:active {
+        transform: translateY(0);
+    }
+
+    i {
+        font-size: 1rem;
+    }
+}
+
+.btn-outline-custom {
+    @include m.button-base;
+
+    background: transparent;
+    border-color: rgba(v.$primary-dark, 0.25);
+    color: v.$primary-dark;
+
+    &:hover,
+    &:focus {
+        background: v.$primary-dark;
+        border-color: v.$primary-dark;
+        color: v.$white;
+        transform: translateY(-2px);
+    }
+}
+
+// Large buttons
+.btn-lg {
+    padding: 1rem 1.8rem;
+    font-size: 0.98rem;
+}
+
+// Full-width button
+.btn-primary-custom.w-100 {
+    width: 100%;
+}
+
+// Disabled state
+.btn-primary-custom:disabled,
+.btn-outline-custom:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}

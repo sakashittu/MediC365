@@ -1,0 +1,15 @@
+@use "../abstracts/variables" as v;
+
+.demo-form {
+  .form-label { color: v.$primary-dark; font-size: .82rem; font-weight: 700; }
+  .form-control, .form-select {
+    min-height: 47px; border-color: v.$border-color; border-radius: 8px; font-size: .88rem;
+    &:focus { border-color: v.$secondary; box-shadow: 0 0 0 .2rem rgba(22,166,138,.12); }
+  }
+}
+.form-feedback {
+  display: none; margin-top: 14px; padding: 12px; border-radius: 8px;
+  color: #12634f; background: #e8f7f2; font-size: .85rem;
+  &.visible { display: block; }
+}
+.form-disclaimer { margin-top: 13px; font-size: .72rem; }
