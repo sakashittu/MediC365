@@ -1,0 +1,68 @@
+
+@use "../abstracts/variables" as v;
+
+// ======================================================
+// MediC365 Announcement Bar
+// ======================================================
+
+.announcement-bar {
+    position: relative;
+    z-index: 1031;
+    padding: 9px 0;
+    background: v.$primary-dark;
+    color: v.$white;
+    text-align: center;
+
+    p {
+        margin: 0;
+        color: rgba(v.$white, 0.9);
+        font-size: 0.82rem;
+        line-height: 1.5;
+    }
+
+    a {
+        margin-left: 8px;
+        color: v.$white;
+        font-weight: v.$font-weight-bold;
+        text-decoration: none;
+        transition: color v.$transition-fast;
+
+        &:hover {
+            color: #74d9c4;
+        }
+
+        i {
+            display: inline-block;
+            margin-left: 3px;
+        }
+    }
+}
+
+.announcement-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 7px;
+    border-radius: 50%;
+    background: v.$secondary;
+    vertical-align: middle;
+}
+
+// ======================================================
+// Main Website Header
+// ======================================================
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    width: 100%;
+    background: v.$white;
+    border-bottom: 1px solid rgba(v.$primary-dark, 0.07);
+    box-shadow: 0 3px 15px rgba(v.$primary-dark, 0.035);
+    transition: box-shadow v.$transition-normal;
+
+    &.scrolled {
+        box-shadow: 0 5px 25px rgba(v.$primary-dark, 0.09);
+    }
+}

@@ -1,0 +1,33 @@
+@use "../abstracts/variables" as v;
+
+.site-footer {
+  color: rgba(255,255,255,.75);
+  background: v.$primary-dark;
+}
+.footer-main { padding: 68px 0 48px; }
+.footer-brand .brand-name { color: v.$white; }
+.footer-description { max-width: 360px; margin: 18px 0; color: rgba(255,255,255,.65); font-size: .86rem; }
+.footer-socials { display: flex; gap: 10px; }
+.footer-socials a {
+  display: flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; border: 1px solid rgba(255,255,255,.2);
+  border-radius: 50%; color: v.$white; transition: all .2s ease;
+  &:hover { color: v.$primary-dark; background: #70d7c1; border-color: #70d7c1; }
+}
+.site-footer h3 { margin-bottom: 18px; color: v.$white; font-size: .9rem; }
+.site-footer ul { margin: 0; padding: 0; list-style: none; }
+.site-footer li { margin-bottom: 10px; }
+.site-footer li a { color: rgba(255,255,255,.68); font-size: .82rem; &:hover { color: #70d7c1; } }
+.footer-bottom {
+  padding: 18px 0; border-top: 1px solid rgba(255,255,255,.13);
+  color: rgba(255,255,255,.58); font-size: .75rem;
+  p { margin: 0; color: inherit; }
+}
+.back-to-top {
+  position: fixed; right: 22px; bottom: 22px; z-index: 1020;
+  display: flex; align-items: center; justify-content: center;
+  width: 45px; height: 45px; border: 0; border-radius: 50%;
+  color: v.$white; background: v.$secondary-dark; box-shadow: v.$shadow-md;
+  opacity: 0; visibility: hidden; transform: translateY(8px); transition: all .2s ease;
+  &.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+}
