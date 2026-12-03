@@ -1,0 +1,84 @@
+// ======================================================
+// MediC365 Design System
+// File: abstracts/_variables.scss
+// ======================================================
+
+// Brand colours
+$primary: #087dba !default;
+$primary-dark: #092c46 !default;
+$primary-light: #eaf5fa !default;
+
+$secondary: #16a68a !default;
+$secondary-dark: #11836e !default;
+
+$white: #ffffff !default;
+$black: #000000 !default;
+
+// Text colours
+$text-primary: #263746 !default;
+$text-secondary: #647584 !default;
+$text-muted: #8795a1 !default;
+
+// Background colours
+$body-bg: #ffffff !default;
+$section-bg: #f5f9fc !default;
+$card-bg: #ffffff !default;
+
+// Border colours
+$border-color: #e2eaf0 !default;
+
+// Status colours
+$success: #16a68a !default;
+$warning: #f2a900 !default;
+$danger: #dc3545 !default;
+$info: #0dcaf0 !default;
+
+// Typography
+$font-heading: "Manrope", sans-serif !default;
+$font-body: "DM Sans", sans-serif !default;
+
+// Font weights
+$font-weight-regular: 400 !default;
+$font-weight-medium: 500 !default;
+$font-weight-semibold: 600 !default;
+$font-weight-bold: 700 !default;
+$font-weight-extrabold: 800 !default;
+
+// Font sizes
+$font-size-base: 1rem !default;
+$font-size-sm: 0.875rem !default;
+$font-size-xs: 0.75rem !default;
+$font-size-lg: 1.125rem !default;
+
+// Heading sizes
+$h1-size: clamp(2.5rem, 5vw, 4.5rem) !default;
+$h2-size: clamp(2rem, 4vw, 3rem) !default;
+$h3-size: clamp(1.5rem, 3vw, 2rem) !default;
+
+// Layout
+$container-width: 1200px !default;
+$header-height: 82px !default;
+$section-spacing: 100px !default;
+
+// Border radius
+$radius-sm: 6px !default;
+$radius-md: 12px !default;
+$radius-lg: 20px !default;
+$radius-xl: 28px !default;
+$radius-pill: 50rem !default;
+
+// Shadows
+$shadow-sm: 0 4px 12px rgba(9, 44, 70, 0.06) !default;
+$shadow-md: 0 12px 30px rgba(9, 44, 70, 0.09) !default;
+$shadow-lg: 0 24px 60px rgba(9, 44, 70, 0.14) !default;
+
+// Transitions
+$transition-fast: 0.2s ease !default;
+$transition-normal: 0.3s ease !default;
+
+// Breakpoints
+$breakpoint-sm: 576px !default;
+$breakpoint-md: 768px !default;
+$breakpoint-lg: 992px !default;
+$breakpoint-xl: 1200px !default;
+$breakpoint-xxl: 1400px !default;

@@ -1,0 +1,105 @@
+// ======================================================
+// MediC365 Reusable Mixins
+// File: abstracts/_mixins.scss
+// ======================================================
+
+@use "variables" as v;
+
+// Responsive breakpoints
+@mixin respond-up($breakpoint) {
+    @if $breakpoint == sm {
+        @media (min-width: v.$breakpoint-sm) {
+            @content;
+        }
+    } @else if $breakpoint == md {
+        @media (min-width: v.$breakpoint-md) {
+            @content;
+        }
+    } @else if $breakpoint == lg {
+        @media (min-width: v.$breakpoint-lg) {
+            @content;
+        }
+    } @else if $breakpoint == xl {
+        @media (min-width: v.$breakpoint-xl) {
+            @content;
+        }
+    } @else if $breakpoint == xxl {
+        @media (min-width: v.$breakpoint-xxl) {
+            @content;
+        }
+    }
+}
+
+@mixin respond-down($breakpoint) {
+    @if $breakpoint == sm {
+        @media (max-width: (v.$breakpoint-sm - 1px)) {
+            @content;
+        }
+    } @else if $breakpoint == md {
+        @media (max-width: (v.$breakpoint-md - 1px)) {
+            @content;
+        }
+    } @else if $breakpoint == lg {
+        @media (max-width: (v.$breakpoint-lg - 1px)) {
+            @content;
+        }
+    } @else if $breakpoint == xl {
+        @media (max-width: (v.$breakpoint-xl - 1px)) {
+            @content;
+        }
+    }
+}
+
+// Flexbox helpers
+@mixin flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@mixin flex-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+// Section heading
+@mixin section-heading {
+    font-family: v.$font-heading;
+    font-size: v.$h2-size;
+    font-weight: v.$font-weight-bold;
+    line-height: 1.2;
+    color: v.$primary-dark;
+}
+
+// Card styling
+@mixin card {
+    background: v.$card-bg;
+    border: 1px solid v.$border-color;
+    border-radius: v.$radius-lg;
+    box-shadow: v.$shadow-sm;
+    transition: transform v.$transition-normal,
+                box-shadow v.$transition-normal;
+
+    &:hover {
+        transform: translateY(-5px);
+        box-shadow: v.$shadow-md;
+    }
+}
+
+// Button styling
+@mixin button-base {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.85rem 1.5rem;
+    border: 1px solid transparent;
+    border-radius: v.$radius-pill;
+    font-family: v.$font-body;
+    font-size: 0.95rem;
+    font-weight: v.$font-weight-semibold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all v.$transition-normal;
+}
