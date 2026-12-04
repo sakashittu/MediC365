@@ -1,128 +1,214 @@
 "use strict";
-document.addEventListener("DOMContentLoaded", function () {
-  const header = document.getElementById("siteHeader");
-  const backToTop = document.getElementById("backToTop");
-  const year = document.getElementById("currentYear");
-  const nav = document.getElementById("mainNavigation");
-  const form = document.getElementById("demoForm");
-  const feedback = document.getElementById("formFeedback");
-  const heroVideo = document.getElementById("heroBackgroundVideo");
-  const heroVideoToggle = document.getElementById("heroVideoToggle");
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  // Keep the hero motion subtle and give visitors a clear pause control.
-  if (heroVideo && heroVideoToggle) {
-    if (reduceMotion.matches) heroVideo.pause();
-    heroVideoToggle.addEventListener("click", function () {
-      if (heroVideo.paused) {
-        const playRequest = heroVideo.play();
-        if (playRequest && typeof playRequest.then === "function") {
-          playRequest.then(function () {
-            heroVideoToggle.innerHTML = '<i class="bi bi-pause-fill" aria-hidden="true"></i><span>Pause video</span>';
-            heroVideoToggle.setAttribute("aria-label", "Pause background video");
-            heroVideoToggle.setAttribute("aria-pressed", "false");
-          }).catch(function () {});
-        }
-      } else {
-        heroVideo.pause();
-        heroVideoToggle.innerHTML = '<i class="bi bi-play-fill" aria-hidden="true"></i><span>Play video</span>';
-        heroVideoToggle.setAttribute("aria-label", "Play background video");
-        heroVideoToggle.setAttribute("aria-pressed", "true");
+(function ($, window, document) {
+  if (!$) {
+    console.error("MediC365 requires jQuery before main.js.");
+    return;
+  }
+
+  $(function () {
+    const $window = $(window);
+    const $document = $(document);
+    const $header = $("#siteHeader");
+    const $backToTop = $("#backToTop");
+    const $year = $("#currentYear");
+    const $navigation = $("#mainNavigation");
+    const $demoForm = $("#demoForm");
+    const $formFeedback = $("#formFeedback");
+    const $heroVideo = $("#heroBackgroundVideo");
+    const $heroVideoToggle = $("#heroVideoToggle");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    // Keep the displayed year current without requiring page-specific scripts.
+    if ($year.length) {
+      $year.text(new Date().getFullYear());
+    }
+
+    // Header elevation and back-to-top visibility share one passive scroll handler.
+    let scrollTicking = false;
+    function updateScrollState() {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+      $header.toggleClass("scrolled", scrollTop > 20);
+      $backToTop.toggleClass("visible", scrollTop > 420);
+      scrollTicking = false;
+    }
+
+    $window.on("scroll.medic365", function () {
+      if (!scrollTicking) {
+        window.requestAnimationFrame(updateScrollState);
+        scrollTicking = true;
       }
     });
-    reduceMotion.addEventListener && reduceMotion.addEventListener("change", function (event) {
-      if (event.matches) {
-        heroVideo.pause();
-        heroVideoToggle.hidden = true;
-      } else {
-        heroVideoToggle.hidden = false;
-        heroVideo.play().catch(function () {});
-      }
-    });
-  }
-  if (year) year.textContent = new Date().getFullYear();
+    updateScrollState();
 
-  function onScroll() {
-    const y = window.scrollY || 0;
-    if (header) header.classList.toggle("scrolled", y > 20);
-    if (backToTop) backToTop.classList.toggle("visible", y > 420);
-  }
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-
-  if (backToTop) backToTop.addEventListener("click", function () {
-    window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-  });
-
-  if (nav && window.bootstrap) {
-    nav.querySelectorAll('a[href^="#"]').forEach(function (link) {
-      link.addEventListener("click", function () {
-        if (window.innerWidth < 1200) {
-          const collapse = bootstrap.Collapse.getInstance(nav);
-          if (collapse && nav.classList.contains("show")) collapse.hide();
-        }
+    $backToTop.on("click.medic365", function () {
+      window.scrollTo({
+        top: 0,
+        behavior: reduceMotion.matches ? "auto" : "smooth"
       });
     });
-  }
 
-  // Accessible platform tabs: show one capability panel at a time.
-  const platformTabs = Array.from(document.querySelectorAll("[data-platform-tab]"));
-  const platformPanels = platformTabs
-    .map(function (tab) { return document.getElementById(tab.dataset.platformTab); })
-    .filter(Boolean);
+    // Close the Bootstrap mobile navigation after a visitor chooses a destination.
+    $navigation.on("click.medic365", 'a[href]', function () {
+      if (window.innerWidth >= 1200 || !window.bootstrap || !this.getAttribute("href")) {
+        return;
+      }
 
-  function activatePlatformTab(tab, shouldFocus) {
-    if (!tab) return;
-    const targetId = tab.dataset.platformTab;
-    platformTabs.forEach(function (item) {
-      const selected = item === tab;
-      item.classList.toggle("active", selected);
-      item.setAttribute("aria-selected", selected ? "true" : "false");
-      item.tabIndex = selected ? 0 : -1;
-    });
-    platformPanels.forEach(function (panel) {
-      panel.hidden = panel.id !== targetId;
-    });
-    if (shouldFocus) tab.focus();
-  }
-
-  platformTabs.forEach(function (tab, index) {
-    tab.addEventListener("click", function () { activatePlatformTab(tab, false); });
-    tab.addEventListener("keydown", function (event) {
-      if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
-      event.preventDefault();
-      let next = index;
-      if (event.key === "ArrowRight") next = (index + 1) % platformTabs.length;
-      if (event.key === "ArrowLeft") next = (index - 1 + platformTabs.length) % platformTabs.length;
-      if (event.key === "Home") next = 0;
-      if (event.key === "End") next = platformTabs.length - 1;
-      activatePlatformTab(platformTabs[next], true);
-    });
-  });
-
-  // If a mega-menu link points into a hidden platform panel, reveal that tab first.
-  document.querySelectorAll('a[href^="#"]').forEach(function (link) {
-    link.addEventListener("click", function () {
-      const id = link.getAttribute("href").slice(1);
-      const target = id && document.getElementById(id);
-      const panel = target && target.closest(".module-group");
-      if (!panel || !panel.hidden) return;
-      const tab = platformTabs.find(function (item) { return item.dataset.platformTab === panel.id; });
-      if (tab) {
-        activatePlatformTab(tab, false);
-        window.setTimeout(function () { target.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
+      const href = this.getAttribute("href");
+      if (href.charAt(0) === "#" || !href.includes("#")) {
+        if ($navigation.hasClass("show")) {
+          window.bootstrap.Collapse.getOrCreateInstance($navigation[0]).hide();
+        }
       }
     });
-  });
 
-  // Frontend-only demo form. Do not imply that details have been transmitted.
-  if (form && feedback) {
-    form.addEventListener("submit", function (event) {
-      event.preventDefault();
-      if (!form.checkValidity()) { form.reportValidity(); return; }
-      feedback.textContent = "Thank you. This is a local website preview, so your information has not been sent or stored. Connect this form to a secure MediC365 endpoint before launch.";
-      feedback.classList.add("visible");
-      form.reset();
+    // Accessible platform tabs support pointer, Enter/Space and arrow-key navigation.
+    const $platformTabs = $("[data-platform-tab]");
+    const $platformPanels = $platformTabs.map(function () {
+      return document.getElementById(this.getAttribute("data-platform-tab"));
+    }).filter(function () {
+      return Boolean(this);
     });
-  }
-});
+
+    function activatePlatformTab(tab, moveFocus) {
+      if (!tab) return;
+
+      const targetId = tab.getAttribute("data-platform-tab");
+      $platformTabs.each(function () {
+        const selected = this === tab;
+        $(this)
+          .toggleClass("active", selected)
+          .attr("aria-selected", selected ? "true" : "false")
+          .attr("tabindex", selected ? "0" : "-1");
+      });
+
+      $platformPanels.each(function () {
+        this.hidden = this.id !== targetId;
+      });
+
+      if (moveFocus) tab.focus();
+    }
+
+    $platformTabs.each(function () {
+      const tab = this;
+
+      $(tab).on("click.medic365", function () {
+        activatePlatformTab(tab, false);
+      });
+
+      $(tab).on("keydown.medic365", function (event) {
+        const keys = ["ArrowLeft", "ArrowRight", "Home", "End"];
+        if (!keys.includes(event.key) || !$platformTabs.length) return;
+
+        event.preventDefault();
+        const currentIndex = $platformTabs.index(tab);
+        let nextIndex = currentIndex;
+
+        if (event.key === "ArrowRight") nextIndex = (currentIndex + 1) % $platformTabs.length;
+        if (event.key === "ArrowLeft") nextIndex = (currentIndex - 1 + $platformTabs.length) % $platformTabs.length;
+        if (event.key === "Home") nextIndex = 0;
+        if (event.key === "End") nextIndex = $platformTabs.length - 1;
+
+        activatePlatformTab($platformTabs.get(nextIndex), true);
+      });
+    });
+
+    // Reveal a hidden platform group before following an in-page link to its content.
+    $document.on("click.medic365", 'a[href^="#"]', function () {
+      const targetId = this.getAttribute("href").slice(1);
+      if (!targetId) return;
+
+      const target = document.getElementById(targetId);
+      if (!target) return;
+
+      const $panel = $(target).closest(".module-group");
+      if (!$panel.length || !$panel.prop("hidden")) return;
+
+      const tab = $platformTabs.filter(function () {
+        return this.getAttribute("data-platform-tab") === $panel.attr("id");
+      }).get(0);
+
+      if (tab) {
+        activatePlatformTab(tab, false);
+        window.requestAnimationFrame(function () {
+          target.scrollIntoView({
+            behavior: reduceMotion.matches ? "auto" : "smooth",
+            block: "start"
+          });
+        });
+      }
+    });
+
+    // Hero video remains optional and respects the visitor's reduced-motion preference.
+    if ($heroVideo.length && $heroVideoToggle.length) {
+      const video = $heroVideo.get(0);
+      const $toggle = $heroVideoToggle;
+
+      function setVideoControl(isPlaying) {
+        const icon = isPlaying ? "pause" : "play";
+        const label = isPlaying ? "Pause video" : "Play video";
+        $toggle
+          .attr("aria-label", label)
+          .attr("aria-pressed", isPlaying ? "true" : "false")
+          .html('<i class="bi bi-' + icon + '-fill" aria-hidden="true"></i><span>' + label + "</span>");
+      }
+
+      if (reduceMotion.matches) {
+        video.pause();
+        $toggle.prop("hidden", true);
+      }
+
+      $toggle.on("click.medic365", function () {
+        if (video.paused) {
+          const playRequest = video.play();
+          if (playRequest && typeof playRequest.then === "function") {
+            playRequest.then(function () {
+              setVideoControl(true);
+            }).catch(function () {
+              setVideoControl(false);
+            });
+          }
+        } else {
+          video.pause();
+          setVideoControl(false);
+        }
+      });
+
+      if (typeof reduceMotion.addEventListener === "function") {
+        reduceMotion.addEventListener("change", function (event) {
+          if (event.matches) {
+            video.pause();
+            $toggle.prop("hidden", true);
+            setVideoControl(false);
+          } else {
+            $toggle.prop("hidden", false);
+          }
+        });
+      }
+    }
+
+    // Prototype-only feedback: never suggest that a request reached MediC365.
+    if ($demoForm.length && $formFeedback.length) {
+      $demoForm.on("submit.medic365", function (event) {
+        event.preventDefault();
+
+        const form = this;
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+
+        $formFeedback
+          .text("Thank you. This is a local website preview, so your information has not been sent or stored. Connect this form to a secure MediC365 endpoint before launch.")
+          .addClass("visible")
+          .attr("role", "status");
+
+        form.reset();
+      });
+
+      $demoForm.on("input.medic365 change.medic365", "input, select, textarea", function () {
+        $formFeedback.removeClass("visible").empty();
+      });
+    }
+  });
+})(window.jQuery, window, document);
