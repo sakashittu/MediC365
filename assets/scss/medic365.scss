@@ -1,0 +1,102 @@
+// MediC365 shared frontend foundation
+// Compiles to assets/css/medic365-foundation.css.
+// Keep the existing page stylesheet in place during the migration.
+@use "abstracts/variables" as v;
+
+:root {
+  --mc-navy: #082b45;
+  --mc-navy-strong: #06243a;
+  --mc-blue: #087dba;
+  --mc-blue-bright: #0b91ce;
+  --mc-teal: #16a68a;
+  --mc-teal-dark: #11836e;
+  --mc-ink: #172b3b;
+  --mc-muted: #647789;
+  --mc-border: #e4edf2;
+  --mc-surface: #f4f8fa;
+  --mc-white: #fff;
+  --mc-radius-sm: 8px;
+  --mc-radius-md: 14px;
+  --mc-radius-lg: 22px;
+  --mc-shadow-sm: 0 4px 16px rgba(8, 43, 69, .06);
+  --mc-shadow-md: 0 16px 42px rgba(8, 43, 69, .10);
+  --mc-shadow-lg: 0 24px 70px rgba(8, 43, 69, .14);
+  --mc-font-heading: "Manrope", sans-serif;
+  --mc-font-body: "DM Sans", sans-serif;
+  --mc-content-width: 1200px;
+  --mc-header-height: 82px;
+  --mc-transition: 180ms ease;
+}
+
+:where(html) {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--mc-header-height) + 1rem);
+}
+
+:where(body) {
+  color: var(--mc-ink);
+  font-family: var(--mc-font-body);
+  text-rendering: optimizeLegibility;
+}
+
+:where(img, video, iframe) {
+  max-width: 100%;
+}
+
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 3px solid rgba(22, 166, 138, .7);
+  outline-offset: 3px;
+}
+
+:where(button, input, select, textarea) {
+  font: inherit;
+}
+
+:where(button, [type="button"], [type="submit"]) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:where(.skip-link):focus {
+  z-index: 2000;
+  position: fixed;
+  inset: 1rem auto auto 1rem;
+  padding: .8rem 1rem;
+  border-radius: var(--mc-radius-sm);
+  color: var(--mc-navy);
+  background: var(--mc-white);
+  box-shadow: var(--mc-shadow-md);
+}
+
+:where(.btn-primary-custom, .btn-outline-custom) {
+  min-height: 46px;
+  border-radius: 999px;
+  font-weight: 700;
+  transition: transform var(--mc-transition), box-shadow var(--mc-transition), background var(--mc-transition);
+}
+
+:where(.btn-primary-custom):hover {
+  transform: translateY(-2px);
+  box-shadow: var(--mc-shadow-md);
+}
+
+:where(input, select, textarea) {
+  max-width: 100%;
+}
+
+:where(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+  border-radius: var(--mc-radius-sm);
+}
+
+:where(.site-header) {
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(*, *::before, *::after) {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
