@@ -1,0 +1,181 @@
+/* ==========================================================
+   MediC365 Enterprise Refinements
+   Additive layer: preserves the established brand and Bootstrap.
+   ========================================================== */
+
+:root {
+  --medic365-navy: #082b45;
+  --medic365-navy-deep: #06243a;
+  --medic365-blue: #087dba;
+  --medic365-blue-bright: #0b91ce;
+  --medic365-teal: #16a68a;
+  --medic365-ink: #172b3b;
+  --medic365-muted: #647789;
+  --medic365-border: #e4edf2;
+  --medic365-surface: #f4f8fa;
+  --medic365-radius-sm: 10px;
+  --medic365-radius-md: 16px;
+  --medic365-radius-lg: 22px;
+  --medic365-shadow-soft: 0 12px 34px rgba(8, 43, 69, .08);
+  --medic365-shadow-card: 0 22px 54px rgba(8, 43, 69, .12);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 108px;
+}
+
+body {
+  color: var(--medic365-ink);
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  color: #fff;
+  background: var(--medic365-blue);
+}
+
+:focus-visible {
+  outline: 3px solid rgba(22, 166, 138, .8);
+  outline-offset: 3px;
+}
+
+a,
+button,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.site-header {
+  border-bottom-color: rgba(8, 43, 69, .09);
+  box-shadow: 0 2px 14px rgba(8, 43, 69, .035);
+}
+
+.site-header.scrolled {
+  box-shadow: 0 10px 32px rgba(8, 43, 69, .10);
+}
+
+.navbar-nav .nav-link {
+  transition: color .18s ease, background-color .18s ease;
+}
+
+.navbar-nav .nav-link[aria-current="page"],
+.navbar-nav .nav-link.active {
+  color: var(--medic365-blue);
+}
+
+.btn-primary-custom,
+.btn-light-custom,
+.btn-outline-custom {
+  min-height: 46px;
+  border-radius: 10px;
+  font-weight: 700;
+  letter-spacing: .005em;
+  transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+
+.btn-primary-custom {
+  background: linear-gradient(112deg, var(--medic365-blue), var(--medic365-teal));
+  box-shadow: 0 10px 24px rgba(8, 125, 186, .18);
+}
+
+.btn-primary-custom:hover {
+  box-shadow: 0 15px 30px rgba(8, 125, 186, .24);
+}
+
+.btn-outline-custom {
+  border: 1px solid rgba(8, 43, 69, .22);
+}
+
+.card,
+.platform-card,
+.module-card,
+.detail-related-link,
+.resource-card,
+.why-card {
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+
+.card:hover,
+.platform-card:hover,
+.module-card:hover,
+.resource-card:hover,
+.why-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--medic365-shadow-soft);
+}
+
+.demo-form input,
+.demo-form select,
+.demo-form textarea,
+.form-control,
+.form-select {
+  border-color: var(--medic365-border);
+  border-radius: var(--medic365-radius-sm);
+}
+
+.demo-form input:focus,
+.demo-form select:focus,
+.demo-form textarea:focus,
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--medic365-teal);
+  box-shadow: 0 0 0 .22rem rgba(22, 166, 138, .13);
+}
+
+.form-feedback {
+  border: 1px solid rgba(22, 166, 138, .18);
+}
+
+img {
+  height: auto;
+}
+
+video {
+  max-width: 100%;
+}
+
+.back-to-top {
+  border-radius: 14px;
+  box-shadow: var(--medic365-shadow-card);
+}
+
+@media (max-width: 767.98px) {
+  html {
+    scroll-padding-top: 82px;
+  }
+
+  .announcement-inner {
+    gap: 6px 12px;
+    flex-wrap: wrap;
+    padding-top: 7px;
+    padding-bottom: 7px;
+  }
+
+  .hero h1 {
+    letter-spacing: -.045em;
+  }
+
+  .btn-primary-custom,
+  .btn-light-custom,
+  .btn-outline-custom {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
